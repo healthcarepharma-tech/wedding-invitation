@@ -1,4 +1,4 @@
-/* Zahra Blossom — digital wedding invitation */
+/* Faroza & Abusaeed — digital wedding invitation */
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     brideName: 'Faroza Zareen',
     groomName: 'Abusaeed',
     nameOrder: 'bride-first', // 'bride-first' | 'groom-first'
-    eventTitle: '', // optional, e.g. 'Walimatul Urus'; leave empty to show only the names
+    eventTitle: '', // optional event name; leave empty to show only the names
     hero: {
       translation: 'In the Name of Allah, the Most Merciful',
       blessing: 'By the Grace and Blessings of Allah (SWT),',
@@ -45,12 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const OPEN_TIMINGS = { CARD_OUT: 1000, FADE: 2900, MOUNT: 3200, REVEAL: 90, LEAVE: 900 };
   const HIJRI_MONTHS = ['Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Awwal", "Jumada al-Thani",
     'Rajab', "Sha'ban", 'Ramadan', 'Shawwal', "Dhu al-Qi'dah", "Dhu al-Hijjah"];
-  const WISH_STORAGE_KEY = 'zahraBlossomWishes';
-  const THEME_STORAGE_KEY = 'zahraBlossomTheme';
+  const WISH_STORAGE_KEY = 'farozaAbusaeedWishes';
+  const THEME_STORAGE_KEY = 'farozaAbusaeedTheme';
   const DEFAULT_THEME = 'rose-blush';
   const THEMES = [DEFAULT_THEME, 'burgundy-wine', 'royal-purple', 'lavender-mist', 'powder-blue', 'sage-garden', 'peach-champagne'];
 
-  const root = document.getElementById('zahra-root');
+  const root = document.getElementById('faroza-abusaeed-root');
   const cover = document.getElementById('cover');
   const envelope = document.getElementById('envelope');
   const invitation = document.getElementById('invitation');
@@ -304,11 +304,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Zahra Blossom//Invitation//EN',
+      'PRODID:-//Faroza and Abusaeed//Invitation//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      `UID:${toCalStamp(startDate)}-${names.join('-').replace(/\s+/g, '').toLowerCase()}@zahra-blossom`,
+      `UID:${toCalStamp(startDate)}-${names.join('-').replace(/\s+/g, '').toLowerCase()}@faroza-abusaeed`,
       `DTSTAMP:${toCalStamp(new Date())}`,
       `DTSTART:${toCalStamp(startDate)}`,
       `DTEND:${toCalStamp(endDate)}`,

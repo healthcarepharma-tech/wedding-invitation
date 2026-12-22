@@ -1,6 +1,6 @@
-# Zahra Blossom — Digital Wedding Invitation: Rebuild Spec
+# Faroza & Abusaeed — Digital Wedding Invitation: Rebuild Spec
 
-Source: InvitaForYou builder → "Live Guest Preview" (iframe at `/preview-frame`, template folder `/images/templates/zahra-blossom/`).
+Source: InvitaForYou builder → "Live Guest Preview" (iframe at `/preview-frame`, template folder `/images/templates/faroza-abusaeed/`).
 Captured on mobile preview (390 × 583 viewport), plus a desktop check (1280 wide).
 Sample data shown: bride **Ain Hana**, groom **Aiman**, date **Wednesday 20 January 2027**.
 
@@ -63,7 +63,7 @@ Other fixed colours:
 
 ---
 
-## 3. Assets (all `.webp` in `/images/templates/zahra-blossom/`)
+## 3. Assets (all `.webp` in `/images/templates/faroza-abusaeed/`)
 
 | File | Natural size | Where |
 |---|---|---|
@@ -207,7 +207,7 @@ Easing used throughout: `cubic-bezier(0.28, 0.85, 0.35, 1)` (fast start with a s
 - `couple-strip.webp`: `absolute inset-x-0 bottom-0 w-full` (about the bottom 56 %), showing pink flowers, butterflies, and the bride in a pink gown with the groom in black.
 - Text panel: `inset-x-[15%] top-[11%] bottom-[32%] py-4` (shared container 4.5)
   1. `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ`: Amiri `text-xl` (20 px), `leading-relaxed`, rtl
-  2. `The Walimatul Urus of`: `mt-2`, Cormorant 16 px (18 px at `sm`), italic
+  2. `The {Event title} of`: `mt-2`, Cormorant 16 px (18 px at `sm`), italic
   3. `<h1>` `mt-3`, Pinyon Script 44 px (54 px at `sm`), `leading-[1.05]`, `#8E3554`, `text-balance break-words`
      - `Ain Hana`
      - `<span class="block text-2xl leading-snug">&</span>` in Cormorant 24 px, `#8F6A2F`
@@ -227,7 +227,7 @@ Easing used throughout: `cubic-bezier(0.28, 0.85, 0.35, 1)` (fast start with a s
 
 ### Section 2 — Salam & message (full screen)
 - BG: `petal-paper.webp` in a wrapper `absolute inset-0 scale-[1.12]`. It shows a torn/deckled pink paper sheet on a hydrangea background.
-- Text panel: `.zahra-petal-area inset-x-[15%] py-4`, with `top: 9%; bottom: 7%` (`top: 15%; bottom: 12%` when the picture media query in §3 matches).
+- Text panel: `.faroza-abusaeed-petal-area inset-x-[15%] py-4`, with `top: 9%; bottom: 7%` (`top: 15%; bottom: 12%` when the picture media query in §3 matches).
   1. `السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ`: Amiri 22 px (27 px at `sm`), rtl
   2. Flower divider `my-4`
   3. Message: Cormorant `text-xl` (20 px), `leading-snug`, `text-pretty`:
@@ -263,7 +263,7 @@ Easing used throughout: `cubic-bezier(0.28, 0.85, 0.35, 1)` (fast start with a s
   4. Button stack: `mx-auto flex max-w-[220px] flex-col gap-3`, with each button 220×44:
      - **Get Directions** (primary, `map-pin`) is an `<a target="_blank">` to `https://www.google.com/maps/search/?api=1&query={venue}`
      - **Google Calendar** (secondary, `calendar-plus`) is an `<a target="_blank">` to
-       `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatul Urus · {Bride} & {Groom}&dates=20270120T053000Z/20270120T083000Z&location={venue}&details={message}` (a 3-hour event)
+       `https://calendar.google.com/calendar/render?action=TEMPLATE&text={Event title} · {Bride} & {Groom}&dates=20270120T053000Z/20270120T083000Z&location={venue}&details={message}` (a 3-hour event)
      - **Apple Calendar** (secondary, `calendar-plus`) is a `<button>`. I did not click it, but it almost certainly generates and downloads an `.ics` file with the same event data.
 
 ### Section 6 — Du‘ā & Wishes (full screen)
@@ -312,7 +312,7 @@ Easing used throughout: `cubic-bezier(0.28, 0.85, 0.35, 1)` (fast start with a s
   brideName: "Ain Hana",
   groomName: "Aiman",
   nameOrder: "bride-first" | "groom-first",   // which name is shown first everywhere
-  eventTitle: "Walimatul Urus",               // "The Walimatul Urus of"
+  eventTitle: "{Event title}",               // "The {Event title} of"
   date: "2027-01-20T11:00:00+05:30",          // drives date lines, Hijri date, countdown, calendar
   hijriDate: "12 Sha'ban 1448 AH",            // computed
   events: [{ name: "Wedding Ceremony" }, { name: "Wedding Ceremony" }],

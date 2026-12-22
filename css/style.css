@@ -1,10 +1,10 @@
-/* Zahra Blossom — digital wedding invitation */
+/* Faroza & Abusaeed — digital wedding invitation */
 
 /* ---------- Theme ----------
    A theme sets two colours, its main colour (--z-rose) and its light tint (--z-blush), the
    same pair as the builder's swatches; every other shade is derived from them (see @supports
    below) and the artwork gets a matching GPU filter. All are registered, so switching
-   data-theme on .zahra glides every colour and image together, with no DOM or image changes. */
+   data-theme on .faroza-abusaeed glides every colour and image together, with no DOM or image changes. */
 @property --z-rose {
   syntax: '<color>';
   inherits: true;
@@ -30,7 +30,7 @@
 }
 
 /* ---------- Tokens ---------- */
-.zahra {
+.faroza-abusaeed {
   --theme-primary: #8E3554;
   --theme-accent: #A57C3C;
   --theme-bg: #FBF6EF;
@@ -82,14 +82,14 @@
 
 
 /* first paint and replays apply the saved theme without gliding */
-.zahra.is-theme-instant {
+.faroza-abusaeed.is-theme-instant {
   transition: none;
 }
 
 /* Themes need relative colours (every shade is derived from the two theme colours). Browsers
    without them stay on Rose Blush, so artwork and interface never disagree. */
 @supports (color: oklch(from red l c h)) {
-  .zahra {
+  .faroza-abusaeed {
     --art-filter: hue-rotate(calc(var(--theme-art-hue) * 1deg)) saturate(var(--theme-art-sat));
     /* each shade keeps its original lightness/chroma/hue offset from the main colour or the tint */
     --z-ink: oklch(from var(--z-rose) calc(l - 0.151) calc(c * 0.51) calc(h - 2.4));
@@ -108,42 +108,42 @@
   }
 
   /* the builder's palette: main colour, light tint (gold #C9A15A is shared), artwork tint */
-  .zahra[data-theme="burgundy-wine"] {
+  .faroza-abusaeed[data-theme="burgundy-wine"] {
     --z-rose: #441B27;
     --z-blush: #DC8AA3;
     --theme-art-hue: -4;
     --theme-art-sat: 0.95;
   }
 
-  .zahra[data-theme="royal-purple"] {
+  .faroza-abusaeed[data-theme="royal-purple"] {
     --z-rose: #4C2362;
     --z-blush: #CC9BE6;
     --theme-art-hue: -66;
     --theme-art-sat: 1.05;
   }
 
-  .zahra[data-theme="lavender-mist"] {
+  .faroza-abusaeed[data-theme="lavender-mist"] {
     --z-rose: #593F7B;
     --z-blush: #CCBBE2;
     --theme-art-hue: -79;
     --theme-art-sat: 0.71;
   }
 
-  .zahra[data-theme="powder-blue"] {
+  .faroza-abusaeed[data-theme="powder-blue"] {
     --z-rose: #3B5879;
     --z-blush: #B8CCE2;
     --theme-art-hue: -134;
     --theme-art-sat: 0.74;
   }
 
-  .zahra[data-theme="sage-garden"] {
+  .faroza-abusaeed[data-theme="sage-garden"] {
     --z-rose: #445B3F;
     --z-blush: #BFD3B9;
     --theme-art-hue: 121;
     --theme-art-sat: 0.45;
   }
 
-  .zahra[data-theme="peach-champagne"] {
+  .faroza-abusaeed[data-theme="peach-champagne"] {
     --z-rose: #894B30;
     --z-blush: #EBC3B1;
     --theme-art-hue: 33;
@@ -180,7 +180,7 @@ img {
   -webkit-user-drag: none;
 }
 
-.zahra [hidden] {
+.faroza-abusaeed [hidden] {
   display: none;
 }
 
@@ -309,16 +309,9 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url("../images/templates/zahra-blossom/white-blossom-practice.svg") center / cover;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url("../images/templates/faroza-abusaeed/watercolour-background.svg") center / cover #fff;
   filter: var(--art-filter);
   pointer-events: none;
-}
-
-/* wide screens: a 2x pre-enlarged copy (smoothed) so the browser does not blow up the small image's compression blocks */
-@media (orientation: landscape) and (min-width: 768px) {
-  .cover::before {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url("../images/templates/zahra-blossom/white-blossom-practice-2x.svg");
-  }
 }
 
 .cover__flowers,
@@ -580,7 +573,7 @@ img {
   left: 50%;
   top: 52%;
   z-index: 40;
-  width: 48%;
+  width: 60%;
   height: auto;
   pointer-events: none;
   opacity: 1;
@@ -640,13 +633,12 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* seamless tile at its own pixel size, repeated: never enlarged, so it stays sharp on any screen width */
-  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../images/templates/zahra-blossom/rose-paper-practice-tile.svg") center top / 736px 1308px repeat;
+  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../images/templates/faroza-abusaeed/rose-paper.svg") center / cover;
   filter: var(--art-filter);
   pointer-events: none;
 }
 
-.zahra.is-open {
+.faroza-abusaeed.is-open {
   background: var(--z-paper);
 }
 
@@ -753,11 +745,11 @@ img {
 }
 
 .band--verse::before {
-  background: linear-gradient(rgba(255, 248, 246, 0.28), rgba(255, 248, 246, 0.28)), url("../images/templates/zahra-blossom/petals-practice.svg") center / cover;
+  background: linear-gradient(rgba(255, 248, 246, 0.28), rgba(255, 248, 246, 0.28)), url("../images/templates/faroza-abusaeed/petals.svg") center / cover;
 }
 
 .band--countdown::before {
-  background: url("../images/templates/zahra-blossom/rose-paper-practice.svg") center / cover;
+  background: url("../images/templates/faroza-abusaeed/rose-paper.svg") center / cover;
 }
 
 /* Text panel (4.5) */
@@ -835,11 +827,6 @@ img {
   height: auto;
   pointer-events: none;
   user-select: none;
-}
-
-/* the strip's colourful parts only (tools/make_tint_layers.py): themed, while the lace under it stays cream */
-.hero__couple--tint {
-  filter: var(--art-filter);
 }
 
 .hero__bismillah {
@@ -1296,7 +1283,7 @@ img {
 }
 
 /* once the invitation is open, the music button takes the corner and the picker sits above it */
-.zahra.is-open .theme-picker {
+.faroza-abusaeed.is-open .theme-picker {
   bottom: 72px;
 }
 
@@ -1422,7 +1409,7 @@ img {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 512px) and (min-aspect-ratio: 53/100), (min-width: 513px) and (max-height: 965px), (min-width: 513px) and (orientation: portrait) {
-  .zahra-petal-area {
+  .faroza-abusaeed-petal-area {
     top: 15%;
     bottom: 12%;
   }
@@ -1466,7 +1453,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zahra {
+  .faroza-abusaeed {
     transition: none;
   }
 

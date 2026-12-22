@@ -12,24 +12,23 @@ import os
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGES = os.path.join(HERE, '..', 'images', 'templates', 'zahra-blossom')
+IMAGES = os.path.join(HERE, '..', 'images', 'templates', 'faroza-abusaeed')
 
 SOURCES = [
-    'white-blossom-practice.webp',              # cover (envelope screen)
-    'white-blossom-practice-2x.webp',           # cover on wide screens
-    'blossom-corner-top-right-practice.webp',   # corner flowers: cover, card, Nikah Day
-    'blossom-corner-bottom-left-practice.webp',
-    'fabric-flower-rose.webp',                  # envelope seal
-    'lace-practice.webp',                       # Hero and Nikah Day background
-    'couple-strip-practice.webp',               # Hero flowers + couple
-    'couple-strip-practice-tint.webp',          # its colourful parts only (themed layer)
-    'petals-practice.webp',                     # Quran verse band
-    'petal-paper-practice.webp',                # Salam section
-    'rose-paper-practice.webp',                 # countdown band
-    'rose-paper-practice-tile.webp',            # desktop backdrop (seamless tile)
-    'blooms-practice.webp',                     # Venue section
-    'watercolour-practice.webp',                # Du'a & Wishes section
-    'bloom-practice.webp',                      # closing section
+    'watercolour-background.webp',      # cover (envelope screen)
+    'blossom-corner-top-right.webp',    # corner flowers: cover, card, Nikah Day
+    'blossom-corner-bottom-left.webp',
+    'fabric-flower.webp',               # envelope seal
+    'lace.webp',                        # Hero and Nikah Day background
+    'lace-tall.webp',
+    'couple-strip.webp',                # Hero flowers + couple
+    'petals.webp',                      # Quran verse band
+    'petal-paper.webp',                 # Salam section
+    'petal-paper-tall.webp',
+    'rose-paper.webp',                  # countdown band, desktop backdrop
+    'blooms.webp',                      # Venue section
+    'watercolour.webp',                 # Du'a & Wishes section
+    'bloom.webp',                       # closing section
 ]
 
 MIME = {'WEBP': 'image/webp', 'PNG': 'image/png', 'JPEG': 'image/jpeg'}

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Rasterises tools/svg/*.svg to images/templates/zahra-blossom/*.webp with headless Chrome + Pillow.
+# Rasterises tools/svg/*.svg to images/templates/faroza-abusaeed/*.webp with headless Chrome + Pillow.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SVG_DIR="$ROOT/tools/svg"
 PNG_DIR="$ROOT/tools/png"
-OUT_DIR="$ROOT/images/templates/zahra-blossom"
+OUT_DIR="$ROOT/images/templates/faroza-abusaeed"
 mkdir -p "$PNG_DIR" "$OUT_DIR"
 
 for svg in "$SVG_DIR"/*.svg; do

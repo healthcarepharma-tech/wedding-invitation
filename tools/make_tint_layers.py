@@ -12,12 +12,12 @@ import os
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGES = os.path.join(HERE, '..', 'images', 'templates', 'zahra-blossom')
+IMAGES = os.path.join(HERE, '..', 'images', 'templates', 'faroza-abusaeed')
 
 # chroma = max(R,G,B) - min(R,G,B). Lace stays below ~24, flowers and gown sit above ~49.
 LOW, HIGH = 26, 44
 
-LAYERS = [('couple-strip-practice.webp', 'couple-strip-practice-tint.webp')]
+LAYERS = []  # (source, tint) pairs, e.g. ('couple-strip.webp', 'couple-strip-tint.webp')
 
 
 def smooth(t):
