@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     brideName: 'Faroza Zareen',
     groomName: 'Abusaeed',
     nameOrder: 'bride-first', // 'bride-first' | 'groom-first'
-    eventTitle: 'Walimatul Urus',
+    eventTitle: '', // optional, e.g. 'Walimatul Urus'; leave empty to show only the names
     hero: {
       translation: 'In the Name of Allah, the Most Merciful',
       blessing: 'By the Grace and Blessings of Allah (SWT),',
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.fonts.ready.then(fitCardNames);
   }
   window.addEventListener('resize', fitCardNames);
-  document.title = `${coupleText} · ${INVITE.eventTitle}`;
+  document.title = [coupleText, INVITE.eventTitle].filter(Boolean).join(' · ');
 
   const eventsWrap = document.getElementById('events');
   if (eventsWrap) {
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Venue & calendar links ---------- */
   const toCalStamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const calTitle = `${INVITE.eventTitle} · ${coupleText}`;
+  const calTitle = [INVITE.eventTitle, coupleText].filter(Boolean).join(' · ');
 
   /* calendar location: name + full address, so calendar apps find the right place */
   const venueLocation = [INVITE.venueName, INVITE.venueAddress].filter(Boolean).join(', ');
@@ -602,8 +602,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (shareBtn) {
     shareBtn.addEventListener('click', () => {
       const data = {
-        title: `${INVITE.eventTitle} · ${coupleText}`,
-        text: `You are invited to the ${INVITE.eventTitle} of ${coupleText}.`,
+        title: [INVITE.eventTitle, coupleText].filter(Boolean).join(' · '),
+        text: `You are invited to the ${INVITE.eventTitle || 'wedding'} of ${coupleText}.`,
         url: window.location.href
       };
       if (navigator.share) {
