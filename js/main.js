@@ -465,6 +465,23 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach((el) => revealObserver.observe(el));
   };
 
+  /* ---------- "Swipe up" hint on the first slide ---------- */
+  const scrollHint = document.getElementById('scroll-hint');
+  if (scrollHint) {
+    const heroScreen = scrollHint.closest('.screen');
+    const nextSlide = heroScreen && heroScreen.nextElementSibling;
+    scrollHint.addEventListener('click', () => {
+      if (nextSlide) {
+        nextSlide.scrollIntoView({ block: 'center' });
+      }
+    });
+    const updateScrollHint = () => {
+      scrollHint.classList.toggle('is-hidden', scroller.scrollTop > 40);
+    };
+    scroller.addEventListener('scroll', updateScrollHint, { passive: true });
+    updateScrollHint();
+  }
+
   /* ---------- Countdown ---------- */
   const cdEls = {
     days: document.getElementById('cd-days'),

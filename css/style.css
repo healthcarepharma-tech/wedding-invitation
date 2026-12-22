@@ -842,6 +842,76 @@ img {
   filter: var(--art-filter);
 }
 
+/* "Swipe up" hint at the foot of the first slide: fades in after the envelope opens,
+   fades out once the guest scrolls (main.js toggles .is-hidden), and jumps to the next slide on tap */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 16px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, #fff 80%, transparent);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--z-shadow) 22%, transparent);
+  color: var(--z-deep);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 500ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faroza-abusaeed.is-open .scroll-hint {
+  opacity: 1;
+  transition-delay: 1.4s;
+}
+
+.faroza-abusaeed.is-open .scroll-hint.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+
+.scroll-hint:focus-visible {
+  outline: 2px solid var(--z-deep);
+  outline-offset: 3px;
+}
+
+.scroll-hint__label--touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .scroll-hint__label--touch { display: inline; }
+  .scroll-hint__label--mouse { display: none; }
+}
+
+.scroll-hint__arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: scroll-hint-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes scroll-hint-bob {
+  0%, 100% { transform: translateY(-2px); opacity: 0.7; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
 .hero__bismillah {
   font-family: var(--font-arabic);
   font-size: 20px;
@@ -1478,5 +1548,9 @@ img {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .scroll-hint__arrow {
+    animation: none;
   }
 }
