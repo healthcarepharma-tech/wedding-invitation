@@ -17,7 +17,7 @@ IMAGES = os.path.join(HERE, '..', 'images', 'templates', 'faroza-abusaeed')
 # chroma = max(R,G,B) - min(R,G,B). Lace stays below ~24, flowers and gown sit above ~49.
 LOW, HIGH = 26, 44
 
-LAYERS = []  # (source, tint) pairs, e.g. ('couple-strip.webp', 'couple-strip-tint.webp')
+LAYERS = [('couple-strip-practice.webp', 'couple-strip-practice-tint.webp')]
 
 
 def smooth(t):
