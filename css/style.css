@@ -1,0 +1,1482 @@
+/* Zahra Blossom — digital wedding invitation */
+
+/* ---------- Theme ----------
+   A theme sets two colours, its main colour (--z-rose) and its light tint (--z-blush), the
+   same pair as the builder's swatches; every other shade is derived from them (see @supports
+   below) and the artwork gets a matching GPU filter. All are registered, so switching
+   data-theme on .zahra glides every colour and image together, with no DOM or image changes. */
+@property --z-rose {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8E3554;
+}
+
+@property --z-blush {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #EBB6C3;
+}
+
+@property --theme-art-hue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --theme-art-sat {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* ---------- Tokens ---------- */
+.zahra {
+  --theme-primary: #8E3554;
+  --theme-accent: #A57C3C;
+  --theme-bg: #FBF6EF;
+  --theme-text: #4A2230;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: 'Amiri', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Great Vibes', cursive;
+  --font-vibes: 'Great Vibes', cursive;
+  --font-numbers: 'Playfair Display', Georgia, serif;
+
+  --z-ink: #4A2230;
+  --z-rose: #8E3554;
+  --z-deep: #732843;
+  --z-blush: #EBB6C3;
+  --z-petal: #C4607F;
+  --z-liner-top: #A34B68;    --z-liner-bottom: #7C2E49;
+  --z-env-light: #C9959F;    --z-env-mid: #BC8591;  --z-env-dark: #B17885;
+  --z-flap-light: #CC99A3;   --z-flap-dark: #C18B97;
+  --z-seam: #8C5563;         --z-seam-light: #E6C3CA;
+  --z-shadow: #5A1A30;
+
+  --z-paper: #FBF6EF;
+  --z-screen: #F3ECE4;
+  --z-gold: #A57C3C;
+  --z-gold-text: #8F6A2F;
+  --z-gold-dot: #C9A15A;
+  --z-on-fill: #FFF8F2;
+  --z-ease: cubic-bezier(0.28, 0.85, 0.35, 1);
+
+  --theme-art-hue: 0;
+  --theme-art-sat: 1;
+  --art-filter: none; /* set in the @supports block below, so art and UI always change together */
+  transition: --z-rose 700ms ease, --z-blush 700ms ease, --theme-art-hue 700ms ease, --theme-art-sat 700ms ease;
+
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--z-blush);
+  color: var(--z-ink);
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
+}
+
+
+/* first paint and replays apply the saved theme without gliding */
+.zahra.is-theme-instant {
+  transition: none;
+}
+
+/* Themes need relative colours (every shade is derived from the two theme colours). Browsers
+   without them stay on Rose Blush, so artwork and interface never disagree. */
+@supports (color: oklch(from red l c h)) {
+  .zahra {
+    --art-filter: hue-rotate(calc(var(--theme-art-hue) * 1deg)) saturate(var(--theme-art-sat));
+    /* each shade keeps its original lightness/chroma/hue offset from the main colour or the tint */
+    --z-ink: oklch(from var(--z-rose) calc(l - 0.151) calc(c * 0.51) calc(h - 2.4));
+    --z-deep: oklch(from var(--z-rose) calc(l - 0.067) calc(c * 0.88) calc(h - 0.5));
+    --z-petal: oklch(from var(--z-rose) calc(l + 0.154) calc(c * 1.06) calc(h + 0.5));
+    --z-liner-top: oklch(from var(--z-rose) calc(l + 0.069) calc(c * 0.97) calc(h - 0.3));
+    --z-liner-bottom: oklch(from var(--z-rose) calc(l - 0.042) calc(c * 0.9) h);
+    --z-seam: oklch(from var(--z-rose) calc(l + 0.053) calc(c * 0.6) calc(h + 2));
+    --z-shadow: oklch(from var(--z-rose) calc(l - 0.136) calc(c * 0.77) calc(h + 1.3));
+    --z-env-light: oklch(from var(--z-blush) calc(l - 0.106) calc(c * 1.01) calc(h + 3.8));
+    --z-env-mid: oklch(from var(--z-blush) calc(l - 0.153) calc(c * 1.09) calc(h + 2.5));
+    --z-env-dark: oklch(from var(--z-blush) calc(l - 0.193) calc(c * 1.15) calc(h + 2.2));
+    --z-flap-light: oklch(from var(--z-blush) calc(l - 0.094) calc(c * 0.98) calc(h + 3.4));
+    --z-flap-dark: oklch(from var(--z-blush) calc(l - 0.135) calc(c * 1.06) calc(h + 2.1));
+    --z-seam-light: oklch(from var(--z-blush) calc(l + 0.021) calc(c * 0.64) calc(h + 2.2));
+  }
+
+  /* the builder's palette: main colour, light tint (gold #C9A15A is shared), artwork tint */
+  .zahra[data-theme="burgundy-wine"] {
+    --z-rose: #441B27;
+    --z-blush: #DC8AA3;
+    --theme-art-hue: -4;
+    --theme-art-sat: 0.95;
+  }
+
+  .zahra[data-theme="royal-purple"] {
+    --z-rose: #4C2362;
+    --z-blush: #CC9BE6;
+    --theme-art-hue: -66;
+    --theme-art-sat: 1.05;
+  }
+
+  .zahra[data-theme="lavender-mist"] {
+    --z-rose: #593F7B;
+    --z-blush: #CCBBE2;
+    --theme-art-hue: -79;
+    --theme-art-sat: 0.71;
+  }
+
+  .zahra[data-theme="powder-blue"] {
+    --z-rose: #3B5879;
+    --z-blush: #B8CCE2;
+    --theme-art-hue: -134;
+    --theme-art-sat: 0.74;
+  }
+
+  .zahra[data-theme="sage-garden"] {
+    --z-rose: #445B3F;
+    --z-blush: #BFD3B9;
+    --theme-art-hue: 121;
+    --theme-art-sat: 0.45;
+  }
+
+  .zahra[data-theme="peach-champagne"] {
+    --z-rose: #894B30;
+    --z-blush: #EBC3B1;
+    --theme-art-hue: 33;
+    --theme-art-sat: 1.04;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.zahra [hidden] {
+  display: none;
+}
+
+/* ---------- Flower divider (4.1) ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.divider__line {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(165, 124, 60, 0.7));
+}
+
+.divider__line--right {
+  background: linear-gradient(to left, transparent, rgba(165, 124, 60, 0.7));
+}
+
+.divider__flower {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.divider__flower ellipse {
+  fill: var(--z-petal);
+}
+
+.divider__flower circle {
+  fill: var(--z-gold-dot);
+}
+
+.divider--my3 { margin: 12px 0; }
+.divider--my4 { margin: 16px 0; }
+.divider--my5 { margin: 20px 0; }
+.divider--day { margin: 12px 0 20px; }
+
+/* ---------- Pill buttons (4.2) ---------- */
+.pill {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid;
+  border-radius: 9999px;
+  padding: 0 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pill:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--z-rose);
+  outline-offset: 2px;
+}
+
+.pill__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pill--primary {
+  border-color: var(--z-rose);
+  background: var(--z-rose);
+  color: var(--z-on-fill);
+}
+
+.pill--primary:hover:not(:disabled) {
+  background: var(--z-deep);
+}
+
+.pill--secondary {
+  border-color: color-mix(in srgb, var(--z-rose) 60%, transparent);
+  background: rgb(251 246 239 / 0.7);
+  color: var(--z-deep);
+}
+
+.pill--secondary:hover:not(:disabled) {
+  background: var(--z-rose);
+  color: var(--z-on-fill);
+}
+
+.pill--block {
+  width: 100%;
+}
+
+/* ============ PHASE 1 · ENVELOPE SCREEN ============ */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  overflow: hidden;
+  user-select: none;
+  isolation: isolate;
+  background: #fff;
+}
+
+/* background art on its own layer, so the theme filter tints the art and not the text above it */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url("../images/templates/zahra-blossom/white-blossom-practice.svg") center / cover;
+  filter: var(--art-filter);
+  pointer-events: none;
+}
+
+/* wide screens: a 2x pre-enlarged copy (smoothed) so the browser does not blow up the small image's compression blocks */
+@media (orientation: landscape) and (min-width: 768px) {
+  .cover::before {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url("../images/templates/zahra-blossom/white-blossom-practice-2x.svg");
+  }
+}
+
+.cover__flowers,
+.corner-flowers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cover__flower {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: var(--art-filter);
+}
+
+.cover__flower--top {
+  right: 0;
+  top: 0;
+  width: 42%;
+  max-width: 230px;
+}
+
+.cover__flower--bottom {
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  max-width: 240px;
+}
+
+.fade-ui {
+  opacity: 1;
+  transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cover__header {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.cover__bismillah {
+  font-family: var(--font-arabic);
+  font-size: 24px;
+  line-height: 1.625;
+}
+
+.cover__invited {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.cover__hint {
+  position: relative;
+  z-index: 10;
+  margin-top: 36px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  z-index: 10;
+  display: block;
+  aspect-ratio: 3 / 2;
+  width: 296px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--z-rose);
+  outline-offset: 8px;
+}
+
+.envelope__liner {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--z-liner-top) 0%, var(--z-liner-bottom) 100%);
+  box-shadow: 0 24px 46px color-mix(in srgb, var(--z-shadow) 38%, transparent);
+}
+
+.envelope__card {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 16px;
+  border-radius: 2px;
+  background: var(--z-paper);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--z-shadow) 30%, transparent);
+  transform: translateY(0);
+  transition: transform 1500ms var(--z-ease);
+}
+
+.envelope__card-border {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(165 124 60 / 0.5);
+}
+
+.envelope__card-flower {
+  position: absolute;
+  top: 0;
+  width: 19%;
+  height: auto;
+  pointer-events: none;
+  filter: var(--art-filter);
+}
+
+.envelope__card-flower--right {
+  right: 0;
+}
+
+.envelope__card-flower--left {
+  left: 0;
+  transform: scaleX(-1);
+}
+
+.envelope__card-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -4px;
+}
+
+.envelope__wedding-of {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--z-gold-text);
+}
+
+.envelope__names {
+  font-family: var(--font-script);
+  font-size: 26px;
+  line-height: 32.5px;
+  color: var(--z-rose);
+  white-space: nowrap;
+}
+
+/* long couple names: main.js steps the size down until the line fits inside the card */
+.envelope__names--sm {
+  font-size: 21px;
+  line-height: 28px;
+}
+
+.envelope__names--xs {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.divider--card {
+  margin-top: 2px;
+}
+
+.envelope__body {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  filter: drop-shadow(0 -2px 5px color-mix(in srgb, var(--z-shadow) 28%, transparent));
+}
+
+.envelope__body-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--z-env-light) 0%, var(--z-env-mid) 55%, var(--z-env-dark) 100%);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope__seams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seam {
+  fill: none;
+}
+
+.seam--dark {
+  stroke: var(--z-seam);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+
+.seam--light {
+  stroke: var(--z-seam-light);
+  stroke-width: 0.7;
+  opacity: 0.6;
+}
+
+.envelope__flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 30;
+  height: 62%;
+  transform-origin: top;
+  filter: drop-shadow(0 5px 7px color-mix(in srgb, var(--z-shadow) 32%, transparent));
+  transform: perspective(1100px) rotateX(0deg);
+  transition: transform 1100ms var(--z-ease), z-index 0ms linear;
+}
+
+.envelope__flap-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--z-flap-light) 0%, var(--z-flap-dark) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope__flap-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--z-seam-light);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.envelope__seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  z-index: 40;
+  width: 48%;
+  height: auto;
+  pointer-events: none;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  filter: var(--art-filter) drop-shadow(0 6px 8px color-mix(in srgb, var(--z-shadow) 38%, transparent));
+  transition: opacity 400ms, transform 400ms;
+}
+
+/* Opening states (driven by classes on .cover) */
+.cover.is-opening .fade-ui {
+  opacity: 0;
+}
+
+.cover.is-opening .envelope {
+  cursor: default;
+}
+
+.cover.is-opening .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.cover.is-opening .envelope__flap {
+  z-index: 5;
+  transform: perspective(1100px) rotateX(176deg);
+  transition: transform 1100ms var(--z-ease), z-index 450ms linear;
+}
+
+.cover.is-card-out .envelope__card {
+  transform: translateY(-58%);
+}
+
+.cover.is-fading .envelope {
+  opacity: 0;
+}
+
+/* hand-over to the invitation: the envelope screen fades out over the first slide */
+.cover.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============ PHASE 2 · INVITATION ============ */
+.invitation {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--z-blush);
+}
+
+.invitation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* seamless tile at its own pixel size, repeated: never enlarged, so it stays sharp on any screen width */
+  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../images/templates/zahra-blossom/rose-paper-practice-tile.svg") center top / 736px 1308px repeat;
+  filter: var(--art-filter);
+  pointer-events: none;
+}
+
+.zahra.is-open {
+  background: var(--z-paper);
+}
+
+.scroller {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 512px;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  box-shadow: 0 0 60px color-mix(in srgb, var(--z-shadow) 28%, transparent);
+}
+
+/* set for one frame by main.js to jump to the first slide without animating */
+.scroller.is-instant-scroll {
+  scroll-behavior: auto;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Full-screen sections */
+.screen {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  text-align: center;
+  background: var(--z-screen);
+  color: var(--z-ink);
+}
+
+.screen__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  filter: var(--art-filter);
+}
+
+/* art that keeps its own colours in every theme (the cream lace) */
+.screen__bg--fixed {
+  filter: none;
+}
+
+.screen__bg--right {
+  object-position: right;
+}
+
+.screen__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.screen__glow--venue {
+  background: radial-gradient(ellipse 62% 17% at 50% 35%, rgba(255, 250, 248, 0.6) 0%, rgba(255, 250, 248, 0.42) 55%, transparent 100%);
+}
+
+.screen__glow--wishes {
+  background: radial-gradient(ellipse 75% 60% at 50% 48%, rgba(255, 248, 246, 0.62) 0%, rgba(255, 248, 246, 0.42) 55%, transparent 100%);
+}
+
+.screen__glow--closing {
+  background: radial-gradient(ellipse 66% 24% at 50% 38%, rgba(253, 245, 240, 0.46) 0%, rgba(253, 245, 240, 0.32) 55%, transparent 100%);
+}
+
+/* Band sections (auto height) */
+.band {
+  position: relative;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.band--verse,
+.band--countdown {
+  isolation: isolate;
+  background: var(--z-blush);
+}
+
+.band--verse::before,
+.band--countdown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: var(--art-filter);
+  pointer-events: none;
+}
+
+.band--verse::before {
+  background: linear-gradient(rgba(255, 248, 246, 0.28), rgba(255, 248, 246, 0.28)), url("../images/templates/zahra-blossom/petals-practice.svg") center / cover;
+}
+
+.band--countdown::before {
+  background: url("../images/templates/zahra-blossom/rose-paper-practice.svg") center / cover;
+}
+
+/* Text panel (4.5) */
+.panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
+}
+
+.panel--hero {
+  left: 15%;
+  right: 15%;
+  top: 11%;
+  bottom: 32%;
+  padding: 16px 0;
+}
+
+.panel--petal {
+  left: 15%;
+  right: 15%;
+  top: 9%;
+  bottom: 7%;
+  padding: 16px 0;
+}
+
+.panel--day {
+  left: 16%;
+  right: 16%;
+  top: 13%;
+  bottom: 13%;
+  padding: 16px 0;
+}
+
+.panel--full {
+  inset: 0;
+  padding: 48px 9% 80px;
+}
+
+/* Scroll reveal (4.4) */
+.reveal {
+  margin: auto 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 1000ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.band__content {
+  position: relative;
+}
+
+/* ---------- 0 · Hero ---------- */
+.hero__couple {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* the strip's colourful parts only (tools/make_tint_layers.py): themed, while the lace under it stays cream */
+.hero__couple--tint {
+  filter: var(--art-filter);
+}
+
+.hero__bismillah {
+  font-family: var(--font-arabic);
+  font-size: 20px;
+  line-height: 1.625;
+}
+
+.hero__translation {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 20px;
+  font-style: italic;
+}
+
+.hero__blessing {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+}
+
+.hero__title {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 21px;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.hero__dua {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 20px;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.hero__names {
+  margin-top: 12px;
+  font-family: var(--font-script);
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 400;
+  color: var(--z-rose);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.hero__names > span {
+  display: block;
+}
+
+.hero__names > .hero__amp {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.375;
+  color: var(--z-gold-text);
+}
+
+.hero__date {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+/* short screens (phones with browser bars): tighten the Hero so the dua fits without scrolling */
+@media (max-height: 700px) {
+  .hero__bismillah {
+    font-size: 17px;
+  }
+
+  .hero__translation {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .hero__blessing {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .hero__title {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .hero__names {
+    margin-top: 8px;
+    font-size: 32px;
+  }
+
+  .hero__names > .hero__amp {
+    font-size: 18px;
+  }
+
+  .screen--hero .divider--my3 {
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+
+  .hero__date {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .hero__dua {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 17px;
+  }
+}
+
+/* ---------- 1 · Quran verse ---------- */
+.verse__arabic {
+  margin: 0 auto;
+  max-width: 330px;
+  font-family: var(--font-arabic);
+  font-size: 25px;
+  line-height: 1.85;
+  text-wrap: balance;
+}
+
+.verse__translation {
+  margin: 0 auto;
+  max-width: 320px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.375;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.verse__reference {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--z-rose);
+}
+
+/* ---------- 2 · Salam ---------- */
+.salam__bg {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.12);
+}
+
+/* the petal paper stretches to the section (no cropping), like the original */
+.salam__bg .screen__bg {
+  object-fit: fill;
+}
+
+.salam__arabic {
+  font-family: var(--font-arabic);
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.salam__message {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.375;
+  text-wrap: pretty;
+}
+
+.salam__names {
+  margin-top: 20px;
+  padding: 0 8px;
+  font-family: var(--font-script);
+  font-size: min(34px, 9vw);
+  line-height: 1.25;
+  color: var(--z-deep);
+}
+
+.nowrap-block {
+  display: inline-block;
+}
+
+/* ---------- 3 · Wedding day ---------- */
+.day__title {
+  margin-top: 6px;
+  font-family: var(--font-script);
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--z-rose);
+}
+
+.day__date {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+}
+
+.day__date-long {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.day__hijri {
+  font-size: 16px;
+  line-height: 24px;
+  font-style: italic;
+}
+
+.day__events {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.day__event {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.day__event-note {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 22px;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+/* ---------- 4 · Countdown ---------- */
+.countdown__title {
+  font-family: var(--font-vibes);
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--z-deep);
+}
+
+.countdown {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--z-deep);
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+}
+
+.countdown__num {
+  font-family: var(--font-numbers);
+  font-size: 31px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.countdown__label {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.countdown__sep {
+  font-family: var(--font-numbers);
+  font-size: 25px;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+/* ---------- 5 · Venue ---------- */
+.venue__label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--z-gold-text);
+}
+
+.venue__name {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  color: var(--z-ink);
+}
+
+.script-heading {
+  margin-top: 6px;
+  font-family: var(--font-script);
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--z-rose);
+  overflow-wrap: break-word;
+}
+
+.script-heading--flush {
+  margin-top: 0;
+}
+
+.venue__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 auto;
+  max-width: 220px;
+}
+
+/* ---------- 6 · Wishes ---------- */
+.wishes {
+  margin: 0 auto;
+  max-width: 384px;
+}
+
+.wishes__sub {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 28px;
+  font-style: italic;
+}
+
+.wishes__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  font-family: var(--font-serif);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--z-rose) 35%, transparent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--z-ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.field::placeholder {
+  color: color-mix(in srgb, var(--z-ink) 60%, transparent);
+}
+
+.field:focus {
+  border-color: var(--z-rose);
+  box-shadow: 0 0 0 1px var(--z-rose);
+}
+
+.field--area {
+  resize: none;
+  /* the original textarea is inline-block, which leaves a 7px baseline gap before the button */
+  margin-bottom: 7px;
+}
+
+.wishes__status,
+.closing__status {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.wishes__status:empty,
+.closing__status:empty {
+  display: none;
+}
+
+.closing__status {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+}
+
+/* ---------- 7 · Closing ---------- */
+.closing__title {
+  margin-bottom: 12px;
+  font-family: var(--font-script);
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--z-rose);
+}
+
+.closing__message {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.4;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.closing__signoff {
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--z-gold-text);
+}
+
+.closing__families {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 22px;
+  font-style: italic;
+}
+
+.closing__names {
+  font-family: var(--font-script);
+  font-size: min(37px, 9.4vw);
+  line-height: 1.3;
+  color: var(--z-deep);
+}
+
+.closing__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- Theme picker (above the music button) ---------- */
+.theme-picker {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60; /* above the envelope screen */
+  transition: bottom 400ms var(--z-ease);
+}
+
+/* once the invitation is open, the music button takes the corner and the picker sits above it */
+.zahra.is-open .theme-picker {
+  bottom: 72px;
+}
+
+.theme-picker__dot {
+  fill: currentColor;
+}
+
+.theme-picker__menu {
+  position: absolute;
+  right: 54px;
+  bottom: 2px;
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--z-rose) 35%, transparent);
+  border-radius: 9999px;
+  background: rgb(251 246 239 / 0.95);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.theme-swatch {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  padding: 0;
+  /* the builder's swatch: main colour, gold band, light tint */
+  background: linear-gradient(135deg, var(--sw-main) 0, var(--sw-main) 58%, #C9A15A 58%, #C9A15A 74%, var(--sw-light) 74%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+  cursor: pointer;
+  transition: transform 150ms, box-shadow 150ms;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.08);
+}
+
+.theme-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--z-ink);
+}
+
+/* check mark on the chosen colour, drawn in its light tint */
+.theme-swatch[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 5px;
+  height: 10px;
+  border: solid var(--sw-light);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.theme-swatch:focus-visible {
+  outline: 2px solid var(--z-rose);
+  outline-offset: 2px;
+}
+
+/* swatches always show their own colours, whatever theme is active */
+.theme-swatch--rose-blush { --sw-main: #8E3554; --sw-light: #EBB6C3; }
+.theme-swatch--burgundy-wine { --sw-main: #441B27; --sw-light: #DC8AA3; }
+.theme-swatch--royal-purple { --sw-main: #4C2362; --sw-light: #CC9BE6; }
+.theme-swatch--lavender-mist { --sw-main: #593F7B; --sw-light: #CCBBE2; }
+.theme-swatch--powder-blue { --sw-main: #3B5879; --sw-light: #B8CCE2; }
+.theme-swatch--sage-garden { --sw-main: #445B3F; --sw-light: #BFD3B9; }
+.theme-swatch--peach-champagne { --sw-main: #894B30; --sw-light: #EBC3B1; }
+
+/* ---------- Floating music button (4.3) ---------- */
+.music {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+}
+
+.music__btn {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--z-rose) 35%, transparent);
+  border-radius: 9999px;
+  padding: 0;
+  background: rgb(251 246 239 / 0.95);
+  color: var(--z-deep);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms;
+}
+
+.music__btn:hover {
+  background: var(--z-rose);
+  color: var(--z-on-fill);
+}
+
+.music__btn:focus-visible {
+  outline: 2px solid var(--z-rose);
+  outline-offset: 2px;
+}
+
+.music__icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.music__icon--off,
+.music__btn.is-paused .music__icon--on {
+  display: none;
+}
+
+.music__btn.is-paused .music__icon--off {
+  display: block;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 512px) and (min-aspect-ratio: 53/100), (min-width: 513px) and (max-height: 965px), (min-width: 513px) and (orientation: portrait) {
+  .zahra-petal-area {
+    top: 15%;
+    bottom: 12%;
+  }
+}
+
+@media (min-width: 600px) and (orientation: portrait) {
+  .cover__flower--top {
+    max-width: 360px;
+  }
+
+  .cover__flower--bottom {
+    max-width: 380px;
+  }
+
+  .scroller {
+    max-width: none;
+  }
+
+  .reveal,
+  .band__content {
+    zoom: 1.35;
+  }
+}
+
+@media (min-width: 640px) {
+  .cover__bismillah { font-size: 30px; }
+  .envelope { width: 360px; }
+  .band { padding-top: 56px; padding-bottom: 56px; }
+  .hero__title { font-size: 18px; line-height: 28px; }
+  .hero__names { font-size: 54px; }
+  .verse__arabic { font-size: 30px; }
+  .salam__arabic { font-size: 27px; }
+  .day__title { font-size: 40px; }
+  .countdown__title { font-size: 52px; }
+  .countdown { gap: 12px; }
+  .countdown__unit { min-width: 68px; }
+  .countdown__num { font-size: 40px; }
+  .countdown__label { font-size: 12px; }
+  .countdown__sep { font-size: 32px; }
+  .closing__message { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zahra {
+    transition: none;
+  }
+
+  .scroller {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

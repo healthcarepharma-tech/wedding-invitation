@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faroza Zareen &amp; Abusaeed · Walimatul Urus</title>
+  <meta name="description" content="You are invited to the Walimatul Urus of Faroza Zareen &amp; Abusaeed.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23C4607F'%3E%3Cellipse cy='-6' rx='3.6' ry='5'/%3E%3Cellipse cy='-6' rx='3.6' ry='5' transform='rotate(72)'/%3E%3Cellipse cy='-6' rx='3.6' ry='5' transform='rotate(144)'/%3E%3Cellipse cy='-6' rx='3.6' ry='5' transform='rotate(216)'/%3E%3Cellipse cy='-6' rx='3.6' ry='5' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.2' fill='%23C9A15A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Great+Vibes&amp;family=Inter:wght@400;500;600&amp;family=Pinyon+Script&amp;family=Playfair+Display:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="inv-design-scope zahra is-theme-instant" id="zahra-root">
+
+  <!-- ============ PHASE 1 · ENVELOPE SCREEN ============ -->
+  <div class="cover" id="cover">
+    <div class="cover__flowers" aria-hidden="true">
+      <img class="cover__flower cover__flower--top" src="images/templates/zahra-blossom/blossom-corner-top-right-practice.svg" alt="" width="370" height="392" draggable="false">
+      <img class="cover__flower cover__flower--bottom" src="images/templates/zahra-blossom/blossom-corner-bottom-left-practice.svg" alt="" width="408" height="403" draggable="false">
+    </div>
+
+    <div class="cover__header fade-ui">
+      <p class="cover__bismillah" dir="rtl" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="cover__invited">You are invited</p>
+    </div>
+
+    <button type="button" class="envelope" id="envelope" aria-label="Open the wedding invitation">
+      <span class="envelope__liner"></span>
+
+      <span class="envelope__card">
+        <span class="envelope__card-border"></span>
+        <img class="envelope__card-flower envelope__card-flower--right" src="images/templates/zahra-blossom/blossom-corner-top-right-practice.svg" alt="" draggable="false">
+        <img class="envelope__card-flower envelope__card-flower--left" src="images/templates/zahra-blossom/blossom-corner-top-right-practice.svg" alt="" draggable="false">
+        <span class="envelope__card-text">
+          <span class="envelope__wedding-of">The Wedding of</span>
+          <span class="envelope__names" data-bind="couple">Faroza Zareen &amp; Abusaeed</span>
+          <span class="divider divider--card" aria-hidden="true">
+            <span class="divider__line divider__line--left"></span>
+            <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+            <span class="divider__line divider__line--right"></span>
+          </span>
+        </span>
+      </span>
+
+      <span class="envelope__body">
+        <span class="envelope__body-fill"></span>
+        <svg class="envelope__seams" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 199 L128 99 M298 199 L172 99" class="seam seam--dark"/>
+          <path d="M2 200.2 L128 100.2 M298 200.2 L172 100.2" class="seam seam--light"/>
+        </svg>
+      </span>
+
+      <span class="envelope__flap">
+        <span class="envelope__flap-fill"></span>
+        <svg class="envelope__flap-edge" viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L150 124 L300 0"/>
+        </svg>
+      </span>
+
+      <img class="envelope__seal" src="images/templates/zahra-blossom/fabric-flower-rose.svg" alt="" width="580" height="526" draggable="false">
+    </button>
+
+    <p class="cover__hint fade-ui">Tap the flower to open</p>
+  </div>
+
+  <!-- ============ PHASE 2 · INVITATION ============ -->
+  <div class="invitation" id="invitation" hidden>
+    <main class="scroller" id="scroller">
+
+      <!-- 0 · Hero -->
+      <section class="screen screen--hero" aria-label="Invitation">
+        <picture>
+          <source media="(max-width: 512px) and (min-aspect-ratio: 53/100), (min-width: 513px) and (max-height: 965px), (min-width: 513px) and (orientation: portrait)" srcset="images/templates/zahra-blossom/lace-practice.svg">
+          <img class="screen__bg screen__bg--fixed" src="images/templates/zahra-blossom/lace-practice.svg" alt="" draggable="false">
+        </picture>
+        <img class="hero__couple" src="images/templates/zahra-blossom/couple-strip-practice.svg" alt="" width="736" height="618" draggable="false">
+        <img class="hero__couple hero__couple--tint" src="images/templates/zahra-blossom/couple-strip-practice-tint.svg" alt="" width="736" height="618" draggable="false">
+        <div class="panel panel--hero">
+          <div class="reveal">
+            <p class="hero__bismillah" dir="rtl" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+            <p class="hero__translation" data-bind="heroTranslation">In the Name of Allah, the Most Merciful</p>
+            <p class="hero__blessing" data-bind="heroBlessing">By the Grace and Blessings of Allah (SWT),</p>
+            <p class="hero__title" data-bind="heroRequest">We request the honour of your presence and duas on the joyous occasion of the marriage of</p>
+            <h1 class="hero__names">
+              <span data-bind="first">Faroza Zareen</span>
+              <span class="hero__amp">&amp;</span>
+              <span data-bind="second">Abusaeed</span>
+            </h1>
+            <div class="divider divider--my3" aria-hidden="true">
+              <span class="divider__line divider__line--left"></span>
+              <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+              <span class="divider__line divider__line--right"></span>
+            </div>
+            <p class="hero__date" data-bind="dateShort">23 MAY 2027</p>
+            <p class="hero__dua" data-bind="heroDua">May Allah unite us in goodness and grant us a life filled with Sakinah, Mawaddah and Rahmah.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1 · Quran verse -->
+      <section class="band band--verse" aria-label="Quran verse">
+        <div class="band__content">
+          <p class="verse__arabic" dir="rtl" lang="ar" data-bind="verseArabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <div class="divider divider--my3" aria-hidden="true">
+            <span class="divider__line divider__line--left"></span>
+            <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+            <span class="divider__line divider__line--right"></span>
+          </div>
+          <p class="verse__translation" data-bind="verseTranslation">“And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
+          <p class="verse__reference" data-bind="verseReference">Sūrah Ar-Rūm · 30:21</p>
+        </div>
+      </section>
+
+      <!-- 2 · Salam & message -->
+      <section class="screen" aria-label="Message">
+        <div class="salam__bg">
+          <picture>
+            <source media="(max-width: 512px) and (min-aspect-ratio: 53/100), (min-width: 513px) and (max-height: 965px), (min-width: 513px) and (orientation: portrait)" srcset="images/templates/zahra-blossom/petal-paper-practice.svg">
+            <img class="screen__bg" src="images/templates/zahra-blossom/petal-paper-practice.svg" alt="" draggable="false">
+          </picture>
+        </div>
+        <div class="panel panel--petal zahra-petal-area">
+          <div class="reveal">
+            <p class="salam__arabic" dir="rtl" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+            <div class="divider divider--my4" aria-hidden="true">
+              <span class="divider__line divider__line--left"></span>
+              <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+              <span class="divider__line divider__line--right"></span>
+            </div>
+            <p class="salam__message" data-bind="message">With hearts filled with gratitude and love, we invite you to share in our joy as we begin our lifelong journey together.</p>
+            <p class="salam__names"><span class="nowrap-block" data-bind="first">Faroza Zareen</span> <span class="nowrap-block" data-bind="ampSecond">&amp; Abusaeed</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Wedding Day -->
+      <section class="screen" aria-label="Wedding day">
+        <picture>
+          <source media="(max-width: 512px) and (min-aspect-ratio: 53/100), (min-width: 513px) and (max-height: 965px), (min-width: 513px) and (orientation: portrait)" srcset="images/templates/zahra-blossom/lace-practice.svg">
+          <img class="screen__bg screen__bg--fixed" src="images/templates/zahra-blossom/lace-practice.svg" alt="" draggable="false">
+        </picture>
+        <div class="corner-flowers" aria-hidden="true">
+          <img class="cover__flower cover__flower--top" src="images/templates/zahra-blossom/blossom-corner-top-right-practice.svg" alt="" width="370" height="392" draggable="false">
+          <img class="cover__flower cover__flower--bottom" src="images/templates/zahra-blossom/blossom-corner-bottom-left-practice.svg" alt="" width="408" height="403" draggable="false">
+        </div>
+        <div class="panel panel--day">
+          <div class="reveal">
+            <h2 class="day__title" data-bind="dayTitle">Nikah Day</h2>
+            <div class="day__date">
+              <p class="day__date-long" data-bind="dateLong">Sunday, 23 May 2027</p>
+              <p class="day__hijri" data-bind="hijri">17 Dhu al-Hijjah 1448 AH</p>
+            </div>
+            <div class="divider divider--day" aria-hidden="true">
+              <span class="divider__line divider__line--left"></span>
+              <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+              <span class="divider__line divider__line--right"></span>
+            </div>
+            <div class="day__events" id="events">
+              <div class="day__event-item">
+                <h3 class="day__event">Nikah Ceremony</h3>
+                <p class="day__event-note">A blessed beginning, with the grace of Allah (SWT).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Countdown -->
+      <section class="band band--countdown" aria-label="Countdown">
+        <div class="band__content">
+          <h2 class="countdown__title">Counting Days</h2>
+          <div class="countdown" role="timer" aria-live="off">
+            <div class="countdown__unit"><span class="countdown__num" id="cd-days">00</span><span class="countdown__label">Days</span></div>
+            <span class="countdown__sep" aria-hidden="true">:</span>
+            <div class="countdown__unit"><span class="countdown__num" id="cd-hours">00</span><span class="countdown__label">Hours</span></div>
+            <span class="countdown__sep" aria-hidden="true">:</span>
+            <div class="countdown__unit"><span class="countdown__num" id="cd-minutes">00</span><span class="countdown__label">Minutes</span></div>
+            <span class="countdown__sep" aria-hidden="true">:</span>
+            <div class="countdown__unit"><span class="countdown__num" id="cd-seconds">00</span><span class="countdown__label">Seconds</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · Venue -->
+      <section class="screen" aria-label="Venue">
+        <img class="screen__bg" src="images/templates/zahra-blossom/blooms-practice.svg" alt="" draggable="false">
+        <div class="screen__glow screen__glow--venue"></div>
+        <div class="panel panel--full">
+          <div class="reveal">
+            <p class="venue__label">The Venue</p>
+            <h2 class="script-heading" data-bind="venueHeading">Join Us Here</h2>
+            <p class="venue__name" data-bind="venueName">Hande Lawns</p>
+            <div class="divider divider--my5" aria-hidden="true">
+              <span class="divider__line divider__line--left"></span>
+              <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+              <span class="divider__line divider__line--right"></span>
+            </div>
+            <div class="venue__buttons">
+              <a class="pill pill--primary" id="btn-directions" href="https://www.google.com/maps/place/Hande+Lawns/@18.4544706,73.9265785,15.48z/data=!4m6!3m5!1s0x3bc2ea2f503c2b75:0xff00e44aa3528dda!8m2!3d18.454356!4d73.9296164!16s%2Fg%2F11cnx6zq17" target="_blank" rel="noopener noreferrer">
+                <svg class="pill__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                Get Directions
+              </a>
+              <a class="pill pill--secondary" id="btn-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener noreferrer">
+                <svg class="pill__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+                Google Calendar
+              </a>
+              <button type="button" class="pill pill--secondary" id="btn-ical">
+                <svg class="pill__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+                Apple Calendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · Du‘ā & Wishes -->
+      <section class="screen" aria-label="Du‘ā and wishes" id="wishes-section">
+        <img class="screen__bg" src="images/templates/zahra-blossom/watercolour-practice.svg" alt="" draggable="false">
+        <div class="screen__glow screen__glow--wishes"></div>
+        <div class="panel panel--full">
+          <div class="reveal">
+            <div class="wishes">
+              <h2 class="script-heading script-heading--flush">Du‘ā &amp; Wishes</h2>
+              <p class="wishes__sub">Leave a prayer for the couple</p>
+              <form class="wishes__form" id="wish-form" novalidate>
+                <input class="field" id="wish-name" type="text" name="name" placeholder="Your name" aria-label="Your name" maxlength="80" required>
+                <textarea class="field field--area" id="wish-text" name="wish" rows="3" placeholder="Your prayer or wish" aria-label="Your prayer or wish" maxlength="600" required></textarea>
+                <button type="submit" class="pill pill--primary pill--block">Send Wish</button>
+                <p class="wishes__status" id="wish-status" role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · Closing -->
+      <section class="screen" aria-label="Thank you">
+        <img class="screen__bg screen__bg--right" src="images/templates/zahra-blossom/bloom-practice.svg" alt="" draggable="false">
+        <div class="screen__glow screen__glow--closing"></div>
+        <div class="panel panel--full">
+          <div class="reveal">
+            <h2 class="closing__title" data-bind="closingTitle">Jazakumullahu Khairan</h2>
+            <p class="closing__message" data-bind="closingMessage">May Allah reward you for your presence and heartfelt duas. May He fill this joyous occasion with endless barakah, happiness and blessings.</p>
+            <div class="divider divider--my5" aria-hidden="true">
+              <span class="divider__line divider__line--left"></span>
+              <svg class="divider__flower" viewBox="-12 -12 24 24"><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="3.6" ry="5" transform="rotate(288)"/><circle r="2.2"/></svg>
+              <span class="divider__line divider__line--right"></span>
+            </div>
+            <p class="closing__signoff" data-bind="closingSignoff">With Love &amp; Gratitude</p>
+            <p class="closing__names"><span class="nowrap-block" data-bind="first">Faroza Zareen</span> <span class="nowrap-block" data-bind="ampSecond">&amp; Abusaeed</span></p>
+            <p class="closing__families" data-bind="closingFamilies">Together with our families</p>
+            <div class="closing__buttons">
+              <button type="button" class="pill pill--primary" id="btn-share">
+                <svg class="pill__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                Share Invitation
+              </button>
+              <button type="button" class="pill pill--secondary" id="btn-replay">
+                <svg class="pill__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Replay Opening
+              </button>
+            </div>
+            <p class="closing__status" id="share-status" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="music">
+      <button type="button" class="music__btn" id="music-btn" aria-label="Mute music">
+        <svg class="music__icon music__icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+        <svg class="music__icon music__icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- theme colour picker: on the envelope screen and every slide -->
+  <div class="theme-picker" id="theme-picker">
+    <div class="theme-picker__menu" id="theme-menu" role="group" aria-label="Theme colour" hidden>
+      <button type="button" class="theme-swatch theme-swatch--rose-blush" data-theme-value="rose-blush" aria-label="Rose Blush" aria-pressed="true"></button>
+      <button type="button" class="theme-swatch theme-swatch--burgundy-wine" data-theme-value="burgundy-wine" aria-label="Burgundy Wine" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch theme-swatch--royal-purple" data-theme-value="royal-purple" aria-label="Royal Purple" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch theme-swatch--lavender-mist" data-theme-value="lavender-mist" aria-label="Lavender Mist" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch theme-swatch--powder-blue" data-theme-value="powder-blue" aria-label="Powder Blue" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch theme-swatch--sage-garden" data-theme-value="sage-garden" aria-label="Sage Garden" aria-pressed="false"></button>
+      <button type="button" class="theme-swatch theme-swatch--peach-champagne" data-theme-value="peach-champagne" aria-label="Peach Champagne" aria-pressed="false"></button>
+    </div>
+    <button type="button" class="music__btn theme-picker__btn" id="theme-btn" aria-label="Change theme colour" aria-expanded="false" aria-controls="theme-menu">
+      <svg class="music__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle class="theme-picker__dot" cx="13.5" cy="6.5" r=".5"/><circle class="theme-picker__dot" cx="17.5" cy="10.5" r=".5"/><circle class="theme-picker__dot" cx="6.5" cy="12.5" r=".5"/><circle class="theme-picker__dot" cx="8.5" cy="7.5" r=".5"/></svg>
+    </button>
+  </div>
+
+  <audio id="bg-music" src="audio/wedding-nasheed.m4a" loop preload="none"></audio>
+</div>
+</body>
+</html>
