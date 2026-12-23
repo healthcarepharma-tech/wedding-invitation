@@ -336,6 +336,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------- Music ---------- */
+  // On this computer only (localhost), play the reference track kept in the git-ignored
+  // audio/local-only/ folder, for learning. The published site keeps the soft-piano loop,
+  // and so does a local copy without that file.
+  const LOCAL_ONLY_MUSIC = 'audio/local-only/a-thousand-years-piano.mp3';
+  if (audio && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+    fetch(LOCAL_ONLY_MUSIC, { method: 'HEAD' })
+      .then((response) => {
+        // switch only if the file is there and the music has not started yet
+        if (response.ok && audio.paused && audio.currentTime === 0) {
+          audio.setAttribute('src', LOCAL_ONLY_MUSIC);
+        }
+      })
+      .catch(() => {});
+  }
+
   // The whole soft-piano track plays and loops (it is composed to loop seamlessly).
   // For a track where only one part should play, set e.g. { START: 23, END: 84 } (seconds).
   const MUSIC_CLIP = { START: 0, END: Infinity };
