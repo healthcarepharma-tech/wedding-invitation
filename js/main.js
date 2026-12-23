@@ -336,8 +336,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------- Music ---------- */
-  // Only the 0:23 to 1:24 part of the track plays, looping back to 0:23.
-  const MUSIC_CLIP = { START: 23, END: 84 };
+  // The whole soft-piano track plays and loops (it is composed to loop seamlessly).
+  // For a track where only one part should play, set e.g. { START: 23, END: 84 } (seconds).
+  const MUSIC_CLIP = { START: 0, END: Infinity };
 
   const keepInClip = () => {
     if (!audio) {
@@ -404,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Phones only allow audio to start inside the tap, so it starts muted there
-  // and becomes audible (from 0:23) after the delay.
+  // and becomes audible (from MUSIC_CLIP.START) after the delay.
   const playMusicSoftly = () => {
     if (!audio) {
       return;

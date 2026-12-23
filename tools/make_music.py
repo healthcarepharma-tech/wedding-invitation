@@ -63,9 +63,11 @@ for bar, chord in enumerate(PROGRESSION):
         piano(midi, base + off * BEAT, beats * BEAT, 0.16)
 
 peak = max(abs(x) for x in buf) or 1
+# peak level as a share of full scale: 0.183 makes it as loud as the 70% nasheed it replaced (was 0.8)
+LEVEL = 0.183
 with wave.open(OUT, "wb") as w:
     w.setnchannels(1)
     w.setsampwidth(2)
     w.setframerate(RATE)
-    w.writeframes(b"".join(struct.pack("<h", int(x / peak * 0.8 * 32767)) for x in buf))
+    w.writeframes(b"".join(struct.pack("<h", int(x / peak * LEVEL * 32767)) for x in buf))
 print("written", OUT, f"{n / RATE:.1f}s")
