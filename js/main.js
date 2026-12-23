@@ -336,8 +336,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------- Music ---------- */
-  // Only the 0:23 to 1:24 part of the track plays, looping back to 0:23.
-  const MUSIC_CLIP = { START: 23, END: 84 };
+  // Only the 0:00 to 0:24 part of the track plays, looping back to 0:00.
+  const MUSIC_CLIP = { START: 0, END: 24 };
 
   const keepInClip = () => {
     if (!audio) {
