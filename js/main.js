@@ -338,6 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Music ---------- */
   // Only the 0:23 to 1:24 part of the track plays, looping back to 0:23.
   const MUSIC_CLIP = { START: 23, END: 84 };
+  const MUSIC_VOLUME = 0.7; // 70% of full volume
 
   const keepInClip = () => {
     if (!audio) {
@@ -385,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.muted = false;
     musicFadeTimer = window.setInterval(() => {
       const progress = Math.min((Date.now() - fadeStart) / MUSIC_INTRO.FADE, 1);
-      audio.volume = progress;
+      audio.volume = progress * MUSIC_VOLUME;
       if (progress >= 1) {
         window.clearInterval(musicFadeTimer);
         musicFadeTimer = 0;
@@ -399,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     stopMusicIntro();
     audio.muted = false;
-    audio.volume = 1;
+    audio.volume = MUSIC_VOLUME;
     startAudio();
   };
 
